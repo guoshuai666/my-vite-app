@@ -1,0 +1,16 @@
+
+html {
+    font-size: calc(100vw / 120);
+}
+
+@media screen and (min-width: 1800px) {
+    html {
+        font-size: 15px;
+    }
+}
+
+@media screen and (max-width: 1200px) {
+    html {
+        font-size: 10px;
+    }
+}

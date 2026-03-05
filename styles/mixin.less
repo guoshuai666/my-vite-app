@@ -1,0 +1,89 @@
+// 以下为mixin混入用
+.center {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+// 清除input默认样式
+.clearInput {
+    background: none;
+    outline: none;
+    border: none;
+
+    &:focus {
+        border: none;
+    }
+}
+
+// 多余省略
+.ellipsis {
+    text-overflow: ellipsis;
+    overflow: hidden;
+    // 规定段落中的文本不进行换行,nowrap 文本不会换行，文本会在在同一行上继续，
+    white-space: nowrap;
+}
+
+// 多行省略
+.ellipsis2(@line) {
+    text-overflow: ellipsis;
+    overflow: hidden;
+    white-space: normal;
+    // -webkit-box对IE兼容性不好
+    display: -webkit-box;
+    // 从上向下垂直排列子元素。
+    -webkit-box-orient: vertical;
+    // 显示@line行文本
+    -webkit-line-clamp: @line;
+}
+
+.transform(@property) {
+    -ms-transform: @property;
+    -webkit-transform: @property;
+    -o-transform: @property;
+    transform: @property;
+}
+
+// 左右对称/轴对称
+.symmetry() {
+    -moz-transform: scaleX(-1);
+    -webkit-transform: scaleX(-1);
+    -o-transform: scaleX(-1);
+    transform: scaleX(-1);
+    filter: FlipH;
+}
+
+.gradient-text(@bg: linear-gradient(270deg, #29acfe 0%, #2468f2 68.72%)) {
+    color: inherit;
+    background: @bg;
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+// 媒体查询断点
+// Mixin: 最小宽度
+.media-min(@size, @rules) {
+    & when not (@size = null) {
+        @media (min-width: unit(@size, px)) {
+            @rules();
+        }
+    }
+}
+
+// Mixin: 最大宽度
+.media-max(@size, @rules) {
+    & when not (@size = null) {
+        @media (max-width: unit(@size, px)) {
+            @rules();
+        }
+    }
+}
+
+.media-between(@min-size, @max-size, @rules) {
+    & when not (@min-size = null) and not (@max-size = null) {
+        @media (min-width: unit(@min-size, px)) and (max-width: unit(@max-size, px)) {
+            @rules();
+        }
+    }
+}

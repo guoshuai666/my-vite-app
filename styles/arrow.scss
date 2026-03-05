@@ -1,0 +1,33 @@
+// 箭头动画
+.with-black-arrow,
+.with-blue-arrow,
+.with-transparent-arrow,
+.with-lightblue-arrow {
+    position: relative;
+    width: max-content;
+    &::after {
+        content: '';
+        position: absolute;
+        left: calc(100% + min(6px, 9PX));
+        width: min(12px, 18PX);
+        height: min(12px, 18PX);
+        background-size: 200% 200%;
+        background-position: right top;
+        transition: .3s ease-out;
+    }
+    &:hover::after {
+        background-position: left bottom;
+    }
+}
+.with-black-arrow::after {
+    background-image: url(https://bce.bdstatic.com/p3m/common-service/uploads/icon_blackarrow_hover_9194918.svg);
+}
+.with-blue-arrow::after {
+    background-image: url(https://bce.bdstatic.com/p3m/common-service/uploads/icon_bluearrow_hover_4973763.svg);
+}
+.with-transparent-arrow::after {
+    background-image: url(https://bce.bdstatic.com/p3m/common-service/uploads/icon_nonearrow_hover_8e7b91c.svg);
+}
+.with-lightblue-arrow::after {
+    background-image: url(https://bce.bdstatic.com/p3m/common-service/uploads/icon_lightblue_hover_c324669.svg);
+}

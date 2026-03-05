@@ -1,0 +1,9 @@
+.Box {
+    font-size: min(16px, 20PX);
+}
+
+@media screen and (max-width: 768px) {
+    .Box {
+        font-size: 18px;
+    }
+}

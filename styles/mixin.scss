@@ -1,0 +1,146 @@
+@use 'sass:meta';
+
+// 以下为mixin混入用
+@mixin center {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+// 清除input默认样式
+@mixin clearInput {
+    background: none;
+    outline: none;
+    border: none;
+
+    &:focus {
+        border: none;
+    }
+}
+
+// 自动添加连字符后折行
+@mixin break-hyphen {
+    hyphens: auto; // 新特性，如果浏览器不支持也没关系，保持单词折行
+    word-break: break-word;
+}
+
+// 多余省略
+@mixin ellipsis {
+    text-overflow: ellipsis;
+    overflow: hidden;
+    // 规定段落中的文本不进行换行,nowrap 文本不会换行，文本会在在同一行上继续，
+    white-space: nowrap;
+}
+
+// 多行省略
+@mixin ellipsis2($line) {
+    text-overflow: ellipsis;
+    overflow: hidden;
+    white-space: normal;
+    // -webkit-box对IE兼容性不好
+    display: -webkit-box;
+    // 从上向下垂直排列子元素。
+    -webkit-box-orient: vertical;
+    // 显示$line行文本
+    -webkit-line-clamp: $line;
+}
+
+@mixin text-ellipsis($lines: 1) {
+    @if not (meta.type-of($lines) == "number" and $lines >= 1) {
+        @warn "text-ellipsis 的 $lines 参数(#{$lines})无效。它必须是大于或等于 1 的数字。已强制按单行省略处理。";
+        $lines: 1;
+    }
+
+    @if $lines ==1 {
+        // 单行省略
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    @else {
+        // 多行省略
+        display: -webkit-box;
+        -webkit-box-orient: vertical;
+        -webkit-line-clamp: $lines;
+        line-clamp: $lines;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+}
+
+@mixin transform($property) {
+    -ms-transform: $property;
+    -webkit-transform: $property;
+    -o-transform: $property;
+    transform: $property;
+}
+
+// 左右对称/轴对称
+@mixin symmetry() {
+    -moz-transform: scaleX(-1);
+    -webkit-transform: scaleX(-1);
+    -o-transform: scaleX(-1);
+    transform: scaleX(-1);
+    filter: FlipH;
+}
+
+@mixin gradient-text($bg: linear-gradient(270deg, #29acfe 0%, #2468f2 68.72%)) {
+    color: inherit;
+    background: $bg;
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+// 媒体查询断点
+// Mixin: 最小宽度
+@mixin media-min($size) {
+    @if ($size !=null) {
+        @media (min-width: ($size * 1 + px)) {
+            @content;
+        }
+    }
+}
+
+// Mixin: 最大宽度
+@mixin media-max($size) {
+    @if ($size !=null) {
+        @media (max-width: ($size * 1 + px)) {
+            @content;
+        }
+    }
+}
+
+@mixin media-between($min-size, $max-size) {
+    @if ($min-size !=null) and ($max-size !=null) {
+        @media (min-width: ($min-size * 1 + px)) and (max-width: ($max-size * 1 + px)) {
+            @content;
+        }
+    }
+}
+
+@mixin rem-base() {
+    body {
+        /* 项目代码中作为背景颜色使用 */
+        --body-bg-color: #f5f6f7;
+        min-width: unset !important;
+        background-color: var(--body-bg-color);
+    }
+
+    html {
+        font-size: calc(100vw / 120);
+    }
+
+    @media screen and (min-width: 1800px) {
+        html {
+            font-size: 15px;
+        }
+    }
+
+    @media screen and (max-width: 1200px) {
+        html {
+            font-size: 10px;
+        }
+    }
+}

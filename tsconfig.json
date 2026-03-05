@@ -1,0 +1,45 @@
+{
+    "compilerOptions": {
+        "target": "ES2020",
+        "useDefineForClassFields": true,
+        "types": ["vite/client"],
+        "module": "ESNext",
+        "lib": [
+            "ES2020",
+            "DOM",
+            "DOM.Iterable"
+        ],
+
+        "noImplicitAny": true,
+        "exactOptionalPropertyTypes": true,
+
+        "skipLibCheck": true,
+        /* Bundler mode */
+        "moduleResolution": "Bundler",
+        "isolatedModules": true,
+        "moduleDetection": "force",
+        "noEmit": true,
+        "jsx": "react-jsx",
+        /* Linting */
+        "strict": true,
+        "noUnusedLocals": true,
+        "noUnusedParameters": true,
+        "noFallthroughCasesInSwitch": true,
+        // "noUncheckedSideEffectImports": true
+        "paths": {
+            "@/*": [
+                "./src/*"
+            ],
+            "@components/*": [
+                "./src/components/*"
+            ],
+        },
+    },
+    "include": [
+        "src",
+        "types/**/*.d.ts",
+        "type.global.d.ts"
+        // "../@common/decorators"
+    ],
+    "references": [{"path": "./tsconfig.node.json"}]
+}

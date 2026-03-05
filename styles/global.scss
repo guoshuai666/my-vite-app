@@ -1,0 +1,62 @@
+* {
+  font-family: -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Oxygen,
+    Ubuntu, Cantarell, Fira Sans, Droid Sans, Helvetica Neue, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  box-sizing: border-box;
+}
+
+html,
+body {
+  padding: 0;
+  margin: 0;
+  font-size: 16px;
+  /* reset */
+  div, span,
+  h1, h2, h3, h4, h5, h6, p, blockquote,
+  pre, a, em, img, b, u, i, q,
+  dl, dt, dd, ol, ul, li,
+  article, aside, footer, main,
+  menu, header, nav, section {
+    margin: 0;
+    padding: 0;
+    text-decoration: none;
+    font-style: normal;
+  }
+  ol, ul {
+    list-style: none;
+  }
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* HTML5 display-role reset for older browsers */
+article, aside, footer, header, menu, nav, section, main {
+	display: block;
+}
+
+blockquote:before, blockquote:after,
+q:before, q:after {
+	content: "";
+	content: none;
+}
+
+.width1180-center {
+  width: 1180px;
+  margin: 0 auto;
+}
+
+.clearfix {
+  zoom: 1;
+
+  &::after {
+      content: '';
+      display: block;
+      height: 0;
+      line-height: 0;
+      font-size: 0;
+      clear: both;
+  }
+}
